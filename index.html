@@ -208,17 +208,8 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
   transition: background 0.4s, border-color 0.4s, height 0.4s var(--ease-out);
 }
 .nav.is-scrolled .nav__inner { background: rgba(20, 22, 17, 0.85); border-color: rgba(255,255,255,0.12); height: 64px; }
-.nav__logo {
-  font-family: var(--font-display); font-weight: 700;
-  font-size: 24px; letter-spacing: -0.02em;
-  display: flex; align-items: baseline;
-}
-.nav__logo span { color: var(--lime); }
-.nav__logo-dot {
-  width: 7px; height: 7px; margin-left: 4px;
-  background: var(--lime); border-radius: 50%;
-  animation: pulse 2.4s ease-in-out infinite;
-}
+.nav__logo { display: flex; align-items: center; }
+.nav__logo img { height: 28px; width: auto; display: block; }
 .nav__links { display: flex; gap: 4px; }
 .nav__link {
   position: relative;
@@ -1001,6 +992,7 @@ section { position: relative; }
   gap: clamp(28px, 4vw, 48px);
   padding-bottom: clamp(50px, 7vw, 80px);
 }
+.footer__logo { height: 32px; width: auto; display: block; margin-bottom: 24px; }
 .footer__tag { font-family: var(--font-display); font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 28px; }
 .footer__social { display: flex; gap: 10px; }
 .footer__social a {
@@ -1081,8 +1073,8 @@ section { position: relative; }
   <!-- ================= NAV ================= -->
   <header class="nav" id="nav">
     <div class="nav__inner">
-      <a class="nav__logo" href="#top" data-magnetic>
-        fab<span>funnel</span><i class="nav__logo-dot"></i>
+      <a class="nav__logo" href="#top" data-magnetic aria-label="FabFunnel — home">
+        <img src="logo.svg" alt="FabFunnel" width="373" height="60" />
       </a>
       <nav class="nav__links" aria-label="Primary">
         <a href="#platforms" class="nav__link" data-nav>Platforms</a>
@@ -1675,6 +1667,7 @@ section { position: relative; }
   <footer class="footer">
     <div class="container footer__grid">
       <div class="footer__brand">
+        <img class="footer__logo" src="logo.svg" alt="FabFunnel" width="373" height="60" />
         <p class="footer__tag">Automate your ads.<br/>Scale what works.</p>
         <div class="footer__social">
           <a href="#" aria-label="Telegram">Tg</a><a href="#" aria-label="LinkedIn">In</a>
