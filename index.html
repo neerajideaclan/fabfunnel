@@ -366,13 +366,14 @@ section { position: relative; }
 }
 .hero__title {
   font-family: var(--font-display); font-weight: 700;
-  font-size: clamp(52px, 9.5vw, 128px);
-  line-height: 0.92; letter-spacing: -0.045em;
+  font-size: clamp(38px, 8.5vw, 112px);
+  line-height: 0.96; letter-spacing: -0.045em;
   margin: 34px 0 28px;
 }
 .hero__line { display: block; overflow: hidden; padding: 0 0.12em 0.1em; margin: 0 -0.12em -0.1em; }
 .hero__line > span { display: inline-block; }
 /* per-character mask reveal (italic word stays whole to preserve its gradient) */
+.hword { display: inline-block; white-space: nowrap; }
 .hchar { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.04em 0.1em; margin: 0 -0.04em -0.1em; }
 .hchar > i, .hchar > em { display: inline-block; font-style: inherit; transform: translateY(110%); }
 .reduced .hchar > i, .reduced .hchar > em { transform: none; }
@@ -923,6 +924,52 @@ section { position: relative; }
 .faq__body p { padding: 0 4px 28px; color: var(--txt-on-light-dim); max-width: 560px; font-size: 16.5px; }
 
 /* ============================================================
+   PRICING
+   ============================================================ */
+.pricing { background: var(--ink); padding: clamp(90px, 12vw, 160px) 0; border-radius: 40px 40px 0 0; margin-top: -40px; color: var(--txt-on-dark); }
+.pricing .section-head { text-align: center; margin-inline: auto; }
+.pricing .section-head__sub { margin-inline: auto; }
+
+.pricing__toggle { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: clamp(36px, 5vw, 56px); }
+.pricing__tlabel { background: none; border: 0; cursor: pointer; font-family: var(--font-body); font-size: 15px; font-weight: 700; color: var(--txt-dim); display: inline-flex; align-items: center; gap: 8px; transition: color 0.2s; }
+.pricing__tlabel--m { color: var(--txt-on-dark); }
+.pricing__toggle.is-annual .pricing__tlabel--m { color: var(--txt-dim); }
+.pricing__toggle.is-annual .pricing__tlabel--a { color: var(--txt-on-dark); }
+.pricing__switch { flex: none; width: 48px; height: 28px; border-radius: 999px; background: rgba(255,255,255,0.18); border: 0; cursor: pointer; position: relative; padding: 0; transition: background 0.2s; }
+.pricing__toggle.is-annual .pricing__switch { background: var(--lime); }
+.pricing__knob { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.3); transition: transform 0.22s var(--ease-snap); }
+.pricing__toggle.is-annual .pricing__knob { transform: translateX(20px); }
+.pricing__save { font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--lime); background: rgba(203,251,69,0.12); padding: 3px 7px; border-radius: 6px; }
+
+.pricing__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
+.plan {
+  position: relative; display: flex; flex-direction: column;
+  background: var(--ink-soft); border: 1px solid rgba(255,255,255,0.09);
+  border-radius: var(--radius-lg); padding: clamp(26px, 2.4vw, 34px);
+  transition: border-color 0.35s, transform 0.4s var(--ease-out);
+}
+.plan:hover { border-color: rgba(203,251,69,0.35); transform: translateY(-5px); }
+.plan--pro { border-color: rgba(203,251,69,0.55); background: var(--ink-card); }
+.plan__badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--grad-lime); color: var(--ink); font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+.plan__name { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--lime); }
+.plan__for { margin-top: 12px; font-size: 14.5px; line-height: 1.5; color: var(--txt-dim); min-height: 44px; }
+.plan__price { margin-top: 22px; display: flex; align-items: baseline; min-height: 54px; }
+.plan__amt { font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1; }
+.plan__amt--custom { font-size: clamp(32px, 3.2vw, 42px); }
+.plan__unit { margin-top: 8px; font-size: 13px; color: var(--txt-dim); }
+.plan__trial { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin-top: 18px; font-size: 12.5px; font-weight: 700; color: var(--lime); background: rgba(203,251,69,0.1); padding: 8px 14px; border-radius: 999px; }
+.plan__cta { margin-top: 16px; justify-content: center; align-self: stretch; }
+.plan__features { list-style: none; margin-top: 22px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: 11px; }
+.plan__group { font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244,244,240,0.4); margin-top: 6px; }
+.plan__group:first-child { margin-top: 0; }
+.plan__features li:not(.plan__group) { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; color: rgba(244,244,240,0.85); line-height: 1.4; }
+.plan__features .ck { flex: none; color: var(--lime); font-weight: 700; }
+.pricing__free { text-align: center; margin-top: clamp(32px, 4vw, 48px); font-size: 15px; color: var(--txt-dim); }
+.pricing__free a { color: var(--lime); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 1000px) { .pricing__grid { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; } .plan--pro { order: -1; } }
+
+/* ============================================================
    CTA
    ============================================================ */
 .cta {
@@ -1043,6 +1090,7 @@ section { position: relative; }
         <a href="#features" class="nav__link" data-nav>Features</a>
         <a href="#ai" class="nav__link" data-nav>Fab AI</a>
         <a href="#proof" class="nav__link" data-nav>Proof</a>
+        <a href="#pricing" class="nav__link" data-nav>Pricing</a>
       </nav>
       <div class="nav__actions">
         <a href="#cta" class="btn btn--ghost btn--sm" data-magnetic><span>Try Fab AI</span></a>
@@ -1065,7 +1113,7 @@ section { position: relative; }
         <a href="#features" class="menu__link"><em>03</em>Features</a>
         <a href="#ai" class="menu__link"><em>04</em>Fab AI</a>
         <a href="#proof" class="menu__link"><em>05</em>Proof</a>
-        <a href="#cta" class="menu__link"><em>06</em>Pricing</a>
+        <a href="#pricing" class="menu__link"><em>06</em>Pricing</a>
       </nav>
       <div class="menu__footer">
         <a href="#cta" class="btn btn--lime"><span>Get Free 14-Day Trial</span></a>
@@ -1086,8 +1134,9 @@ section { position: relative; }
           <span class="pulse-dot"></span> AI-POWERED CAMPAIGN AUTOMATION
         </p>
         <h1 class="hero__title" id="heroTitle">
-          <span class="hero__line"><span>One platform</span></span>
-          <span class="hero__line"><span>for <em class="hero__italic">lead&nbsp;gen</em></span></span>
+          <span class="hero__line"><span>Generate more ads,</span></span>
+          <span class="hero__line"><span>launch more tests,</span></span>
+          <span class="hero__line"><span>and find more <em class="hero__italic">winners</em>.</span></span>
         </h1>
         <p class="hero__sub" data-reveal>
           Launch hundreds of campaigns in minutes across Meta, TikTok &amp; NewsBreak.
@@ -1100,7 +1149,7 @@ section { position: relative; }
           </a>
           <a href="#how" class="btn btn--ghost btn--lg" data-magnetic><span>See how it works</span></a>
         </div>
-        <p class="hero__note" data-reveal>Free 14-day trial · No credit card required</p>
+        <p class="hero__note" data-reveal>Free 14-day trial</p>
       </div>
 
       <div class="hero__scrollcue" aria-hidden="true">
@@ -1485,10 +1534,6 @@ section { position: relative; }
             <div class="faq__body"><p>Meta (Facebook &amp; Instagram), TikTok and NewsBreak for launching, plus RedTrack and Slack integrations for tracking and alerts. More platforms ship regularly.</p></div>
           </details>
           <details class="faq__item" data-faq>
-            <summary>Do I need a credit card for the trial?<span class="faq__x"></span></summary>
-            <div class="faq__body"><p>No. The 14-day trial is completely free — connect your accounts, launch real campaigns, and decide with your own data.</p></div>
-          </details>
-          <details class="faq__item" data-faq>
             <summary>Will the AI spend my budget without asking?<span class="faq__x"></span></summary>
             <div class="faq__body"><p>Only inside rules you define. Every automation has explicit guardrails, and Co-Pilot recommendations are opt-in — you approve, it executes.</p></div>
           </details>
@@ -1501,6 +1546,109 @@ section { position: relative; }
             <div class="faq__body"><p>Yes — unlimited seats on team plans, with role-based permissions per ad account and a full audit trail of who launched what.</p></div>
           </details>
         </div>
+      </div>
+    </section>
+
+    <!-- ================= PRICING ================= -->
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <div class="section-head section-head--onDark">
+          <p class="section-head__eyebrow" data-reveal>— Pricing</p>
+          <h2 class="section-head__title" data-split>Simple, transparent pricing</h2>
+          <p class="section-head__sub" data-reveal>Scale as you grow. No hidden fees. Start with a 14-day free trial on Starter and Pro.</p>
+        </div>
+
+        <div class="pricing__toggle" data-billing data-reveal>
+          <button class="pricing__tlabel pricing__tlabel--m" type="button" aria-pressed="true">Monthly</button>
+          <button class="pricing__switch" type="button" data-toggle role="switch" aria-checked="false" aria-label="Switch to annual billing"><span class="pricing__knob"></span></button>
+          <button class="pricing__tlabel pricing__tlabel--a" type="button" aria-pressed="false">Annual <span class="pricing__save">Save 2 months</span></button>
+        </div>
+
+        <div class="pricing__grid">
+
+          <article class="plan" data-reveal>
+            <p class="plan__name">Starter</p>
+            <p class="plan__for">For media buyers stepping into automated campaign operations.</p>
+            <div class="plan__price"><span class="plan__amt" data-m="$349" data-a="$291">$349</span></div>
+            <p class="plan__unit" data-m="per workspace / month" data-a="per month, billed annually">per workspace / month</p>
+            <span class="plan__trial">✓ 14-day free trial</span>
+            <a class="btn btn--lime plan__cta" href="https://app.fabfunnel.com/register" data-magnetic><span>Start free trial</span></a>
+            <ul class="plan__features">
+              <li class="plan__group">Account</li>
+              <li><span class="ck">✓</span>Unlimited team members</li>
+              <li><span class="ck">✓</span>Up to 5 ad accounts</li>
+              <li class="plan__group">Campaign ops</li>
+              <li><span class="ck">✓</span>Bulk Launcher · up to 25,000 ad launches</li>
+              <li><span class="ck">✓</span>10 automation rules · unlimited runs</li>
+              <li class="plan__group">Platforms &amp; AI</li>
+              <li><span class="ck">✓</span>Meta · TikTok · NewsBreak</li>
+              <li><span class="ck">✓</span>200 AI credits per month</li>
+              <li><span class="ck">✓</span>AI Co-pilot, always on</li>
+              <li><span class="ck">✓</span>Industry Insights — 10 competitors</li>
+              <li class="plan__group">Reporting &amp; support</li>
+              <li><span class="ck">✓</span>Multi ad account reporting</li>
+              <li><span class="ck">✓</span>RedTrack + Voluum</li>
+              <li><span class="ck">✓</span>Email support</li>
+            </ul>
+          </article>
+
+          <article class="plan plan--pro" data-reveal>
+            <span class="plan__badge">Most popular</span>
+            <p class="plan__name">Pro</p>
+            <p class="plan__for">For performance teams scaling across platforms with full automation.</p>
+            <div class="plan__price"><span class="plan__amt" data-m="$599" data-a="$499">$599</span></div>
+            <p class="plan__unit" data-m="per workspace / month" data-a="per month, billed annually">per workspace / month</p>
+            <span class="plan__trial">✓ 14-day free trial</span>
+            <a class="btn btn--lime plan__cta" href="https://app.fabfunnel.com/register" data-magnetic><span>Start free trial</span></a>
+            <ul class="plan__features">
+              <li class="plan__group">Account</li>
+              <li><span class="ck">✓</span>Unlimited team members</li>
+              <li><span class="ck">✓</span>Up to 15 ad accounts</li>
+              <li class="plan__group">Campaign ops</li>
+              <li><span class="ck">✓</span>Bulk Launcher · up to 75,000 ad launches</li>
+              <li><span class="ck">✓</span>25 automation rules · unlimited runs</li>
+              <li><span class="ck">✓</span>Campaign Cloning</li>
+              <li class="plan__group">Platforms &amp; AI</li>
+              <li><span class="ck">✓</span>Meta · TikTok · NewsBreak</li>
+              <li><span class="ck">✓</span>400 AI credits per month</li>
+              <li><span class="ck">✓</span>AI Co-pilot, always on</li>
+              <li><span class="ck">✓</span>Industry Insights — 20 competitors</li>
+              <li class="plan__group">Reporting &amp; support</li>
+              <li><span class="ck">✓</span>Multi &amp; cross-platform reporting</li>
+              <li><span class="ck">✓</span>RedTrack + Voluum</li>
+              <li><span class="ck">✓</span>Priority support</li>
+            </ul>
+          </article>
+
+          <article class="plan" data-reveal>
+            <p class="plan__name">Enterprise</p>
+            <p class="plan__for">For agencies and high-volume operators with complex stacks.</p>
+            <div class="plan__price"><span class="plan__amt plan__amt--custom">Custom</span></div>
+            <p class="plan__unit">tailored to your scale</p>
+            <span class="plan__trial">✓ Tailored trial · Talk to sales</span>
+            <a class="btn btn--ghost plan__cta" href="https://app.fabfunnel.com/register" data-magnetic><span>Book a call</span></a>
+            <ul class="plan__features">
+              <li class="plan__group">Account</li>
+              <li><span class="ck">✓</span>Unlimited team members &amp; ad accounts</li>
+              <li><span class="ck">✓</span>FabAccounts included</li>
+              <li class="plan__group">Campaign ops</li>
+              <li><span class="ck">✓</span>Everything in Pro</li>
+              <li><span class="ck">✓</span>Unlimited ad launches</li>
+              <li><span class="ck">✓</span>Unlimited automation rules</li>
+              <li><span class="ck">✓</span>API access</li>
+              <li class="plan__group">AI</li>
+              <li><span class="ck">✓</span>Custom AI credit allocation</li>
+              <li><span class="ck">✓</span>Custom models &amp; Industry Insights</li>
+              <li class="plan__group">Reporting &amp; support</li>
+              <li><span class="ck">✓</span>Custom dashboards</li>
+              <li><span class="ck">✓</span>Dedicated CSM + SLA</li>
+              <li><span class="ck">✓</span>White-glove onboarding</li>
+            </ul>
+          </article>
+
+        </div>
+
+        <p class="pricing__free" data-reveal>Just exploring? Start on the <a href="https://app.fabfunnel.com/register">Free Plan</a> — 100 AI credits for 14 days.</p>
       </div>
     </section>
 
@@ -1517,7 +1665,7 @@ section { position: relative; }
           </a>
           <a href="https://fabfunnel.zohobookings.in/#/Fabfunnel-Demo-Schedule" class="btn btn--ghost-dark btn--lg" data-magnetic><span>Request a Demo</span></a>
         </div>
-        <p class="cta__note" data-reveal>No credit card · Cancel anytime · Setup in 30 minutes</p>
+        <p class="cta__note" data-reveal>Cancel anytime · Setup in 30 minutes</p>
       </div>
     </section>
 
@@ -1543,7 +1691,7 @@ section { position: relative; }
         <a href="#features">Bulk Launch</a><a href="#features">Creative Library</a><a href="#features">Reporting</a><a href="#ai">Fab AI</a>
       </nav>
       <nav class="footer__col" aria-label="Resources"><h4>Resources</h4>
-        <a href="#">Blog</a><a href="#">Case Studies</a><a href="#">Knowledge Base</a><a href="#">Newsletter</a>
+        <a href="#pricing">Pricing</a><a href="#">Blog</a><a href="#">Case Studies</a><a href="#">Knowledge Base</a><a href="#">Newsletter</a>
       </nav>
     </div>
     <div class="footer__giant" aria-hidden="true"><span id="footerWord">fabfunnel</span></div>
@@ -1638,12 +1786,18 @@ section { position: relative; }
       [...root.childNodes].forEach((child) => {
         if (child.nodeType === 3) {
           const frag = document.createDocumentFragment();
-          for (const ch of child.textContent) {
-            if (ch === " " || ch === " ") { frag.appendChild(document.createTextNode(" ")); continue; }
-            const w = document.createElement("span"); w.className = "hchar";
-            const i = document.createElement("i"); i.textContent = ch;
-            w.appendChild(i); frag.appendChild(w);
-          }
+          // group chars into nowrap word spans so lines wrap at spaces only
+          child.textContent.split(/(\s+)/).forEach((tok) => {
+            if (!tok) return;
+            if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(" ")); return; }
+            const word = document.createElement("span"); word.className = "hword";
+            for (const ch of tok) {
+              const w = document.createElement("span"); w.className = "hchar";
+              const i = document.createElement("i"); i.textContent = ch;
+              w.appendChild(i); word.appendChild(w);
+            }
+            frag.appendChild(word);
+          });
           root.replaceChild(frag, child);
         } else if (child.nodeType === 1) {
           // wrap the gradient italic as ONE reveal unit so background-clip stays intact
@@ -2152,6 +2306,26 @@ section { position: relative; }
       }
     });
   });
+
+  /* ---------- Pricing: monthly / annual toggle ---------- */
+  (() => {
+    const toggle = document.querySelector("[data-billing]");
+    if (!toggle) return;
+    const sw = toggle.querySelector("[data-toggle]");
+    const m = toggle.querySelector(".pricing__tlabel--m");
+    const a = toggle.querySelector(".pricing__tlabel--a");
+    const swap = document.querySelectorAll("#pricing [data-m][data-a]");
+    const set = (annual) => {
+      toggle.classList.toggle("is-annual", annual);
+      sw.setAttribute("aria-checked", annual ? "true" : "false");
+      m.setAttribute("aria-pressed", annual ? "false" : "true");
+      a.setAttribute("aria-pressed", annual ? "true" : "false");
+      swap.forEach((el) => { el.textContent = annual ? el.getAttribute("data-a") : el.getAttribute("data-m"); });
+    };
+    sw.addEventListener("click", () => set(!toggle.classList.contains("is-annual")));
+    m.addEventListener("click", () => set(false));
+    a.addEventListener("click", () => set(true));
+  })();
 
 })();
 
