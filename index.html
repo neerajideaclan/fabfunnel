@@ -458,7 +458,9 @@ section { position: relative; }
    PLATFORMS
    ============================================================ */
 .platforms { padding: clamp(90px, 12vw, 160px) 0; border-radius: 40px 40px 0 0; }
-.platforms__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.platforms__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+@media (max-width: 1150px) { .platforms__grid { grid-template-columns: repeat(2, 1fr); } }
+.pcard__tag--new { background: var(--grad-lime); color: var(--ink); border-color: transparent; font-weight: 600; }
 .pcard {
   position: relative;
   background: #fff; border: 1px solid rgba(20,22,17,0.08);
@@ -1083,6 +1085,7 @@ section { position: relative; }
         <a href="#ai" class="nav__link" data-nav>Fab AI</a>
         <a href="#proof" class="nav__link" data-nav>Proof</a>
         <a href="#pricing" class="nav__link" data-nav>Pricing</a>
+        <a href="blog.html" class="nav__link">Blog</a>
       </nav>
       <div class="nav__actions">
         <a href="#cta" class="btn btn--ghost btn--sm" data-magnetic><span>Try Fab AI</span></a>
@@ -1106,6 +1109,7 @@ section { position: relative; }
         <a href="#ai" class="menu__link"><em>04</em>Fab AI</a>
         <a href="#proof" class="menu__link"><em>05</em>Proof</a>
         <a href="#pricing" class="menu__link"><em>06</em>Pricing</a>
+        <a href="blog.html" class="menu__link"><em>07</em>Blog</a>
       </nav>
       <div class="menu__footer">
         <a href="#cta" class="btn btn--lime"><span>Get Free 14-Day Trial</span></a>
@@ -1186,8 +1190,8 @@ section { position: relative; }
           <p class="section-head__eyebrow" data-reveal>— Platforms</p>
           <h2 class="section-head__title" data-split>One dashboard for every ad platform</h2>
           <p class="section-head__sub" data-reveal>
-            Stop tab-hopping between ad managers. Run Meta, TikTok and NewsBreak from a
-            single command center built for scale.
+            Stop tab-hopping between ad managers. Run Meta, TikTok, NewsBreak — and now
+            Google — from a single command center built for scale.
           </p>
         </div>
 
@@ -1229,6 +1233,19 @@ section { position: relative; }
             <p class="pcard__body">First-class NewsBreak integration — launch, track and optimize where your competitors aren't looking yet.</p>
             <div class="pcard__meta"><span class="pcard__chip">Native ads</span><span class="pcard__chip">Early edge</span></div>
             <span class="pcard__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7m0 0H8m9 0v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </article>
+
+          <article class="pcard" data-tilt data-reveal>
+            <div class="pcard__top">
+              <div class="pcard__icon pcard__icon--google">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-4.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </div>
+              <span class="pcard__tag pcard__tag--new">Google · New</span>
+            </div>
+            <h3 class="pcard__title">Search performance, same dashboard</h3>
+            <p class="pcard__body">Connect Google Ads — MCC hierarchies included — and see revenue-true search numbers beside your social spend.</p>
+            <div class="pcard__meta"><span class="pcard__chip">Unified reporting</span><span class="pcard__chip">Launch soon</span></div>
+            <a class="pcard__arrow" href="google-ads-integration.html" aria-label="Google Ads integration"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7m0 0H8m9 0v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </article>
         </div>
       </div>
@@ -1675,16 +1692,16 @@ section { position: relative; }
         </div>
       </div>
       <nav class="footer__col" aria-label="Company"><h4>Company</h4>
-        <a href="#">About</a><a href="#">Partners</a><a href="#">Pricing</a><a href="#">Contact</a>
+        <a href="#">About</a><a href="#">Partners</a><a href="#pricing">Pricing</a><a href="https://fabfunnel.zohobookings.in/#/Fabfunnel-Demo-Schedule">Contact</a>
       </nav>
       <nav class="footer__col" aria-label="Platform"><h4>Platforms</h4>
-        <a href="#platforms">Meta Ads</a><a href="#platforms">TikTok Ads</a><a href="#platforms">NewsBreak</a><a href="#">Comparisons</a>
+        <a href="#platforms">Meta Ads</a><a href="#platforms">TikTok Ads</a><a href="#platforms">NewsBreak</a><a href="google-ads-integration.html">Google Ads</a>
       </nav>
       <nav class="footer__col" aria-label="Features"><h4>Features</h4>
-        <a href="#features">Bulk Launch</a><a href="#features">Creative Library</a><a href="#features">Reporting</a><a href="#ai">Fab AI</a>
+        <a href="bulk-campaign-launch.html">Bulk Campaign Launch</a><a href="creative-generation.html">Creative Generation</a><a href="automation.html">Automation</a><a href="video-analysis.html">Video Analysis</a><a href="co-pilot.html">Co-Pilot</a><a href="industry-insights.html">Industry Insights</a><a href="creative-library.html">Creative Library</a><a href="multi-ad-account-reporting.html">Reporting</a>
       </nav>
       <nav class="footer__col" aria-label="Resources"><h4>Resources</h4>
-        <a href="#pricing">Pricing</a><a href="#">Blog</a><a href="#">Case Studies</a><a href="#">Knowledge Base</a><a href="#">Newsletter</a>
+        <a href="#pricing">Pricing</a><a href="blog.html">Blog</a><a href="#">Case Studies</a><a href="#">Knowledge Base</a><a href="#">Newsletter</a>
       </nav>
     </div>
     <div class="footer__giant" aria-hidden="true"><span id="footerWord">fabfunnel</span></div>
